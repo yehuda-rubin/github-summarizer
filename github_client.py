@@ -105,6 +105,8 @@ def _truncate(text: str, char_budget: int, path: str) -> str:
 async def fetch_repo_content(github_url: str) -> str:
     owner, repo = _parse_owner_repo(github_url)
     headers = {"Accept": "application/vnd.github+json"}
+    if config.GITHUB_TOKEN:
+        headers["Authorization"] = f"Bearer {config.GITHUB_TOKEN}"
 
     async with httpx.AsyncClient(headers=headers) as client:
         # 1. Get repo tree

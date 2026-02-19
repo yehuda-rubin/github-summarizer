@@ -7,8 +7,9 @@ load_dotenv()
 class Config:
     NEBIUS_API_KEY: str = os.getenv("NEBIUS_API_KEY", "")
     NEBIUS_BASE_URL: str = "https://api.studio.nebius.com/v1/"
-    LLM_MODEL: str = "Qwen/Qwen2.5-72B-Instruct"
+    LLM_MODEL: str = "meta-llama/Llama-3.3-70B-Instruct"
 
+    GITHUB_TOKEN: str = os.getenv("GITHUB_TOKEN", "")
     GITHUB_API_BASE: str = "https://api.github.com"
     HTTP_TIMEOUT: int = 30
 
